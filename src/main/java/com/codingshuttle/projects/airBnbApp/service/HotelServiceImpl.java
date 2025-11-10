@@ -105,6 +105,7 @@ public class HotelServiceImpl implements HotelService{
 
     @Override
     public HotelInfoDto getHotelInfoById(Long hotelId) {
+        log.info("Fetching hotel information");
         Hotel hotel=hotelRepository.findById(hotelId).orElseThrow(()->new ResourceNotFoundException("Hotel not found with this ID: "+hotelId));
         List<RoomDto> rooms=hotel.getRooms()
                 .stream()
