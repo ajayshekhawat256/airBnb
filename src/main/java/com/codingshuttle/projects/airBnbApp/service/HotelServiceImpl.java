@@ -115,6 +115,7 @@ public class HotelServiceImpl implements HotelService{
     }
     @Override
     public List<HotelDto> getAllHotelOfOwner(){
+        log.info("fetching all the hotels of a owner");
         User user=(User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         List<Hotel> hotels=hotelRepository.findByOwner(user);
         List<HotelDto> hotelDtos=new ArrayList<>();
